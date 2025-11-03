@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Sweet Home</title>
+</head>
+<body>
+    <h1 id="WebTitle" class = "title">Home Sweet Home!</h1>
+    <h2 id="SubTitle" class ="title">Here is a list of animals in our cozy home!</h2>
+    <div id="navigationMenu">
+        <button onclick="location.href='index.html'" class="navButton" class="navButton">Home</button>
+        <button onclick="location.href='details.html'" class="navButton">Details</button>
+        <button onclick="location.href='about.html'" class="navButton">About Us</button>
+        <button onclick="location.href='new-animal-form.html'" class="navButton">Add Animal</button>
+    </div>
+    <div id="animal-list">
+        <div id ="search-bar-container">
+        <form action="">
+            <input type="text" id="search-bar" placeholder="Search for an animal..." class="searchBar" >
+            <button type="submit" class="searchButton">Search</button>
+        </form>
+        </div>
+        <div id="top-row">
+            <div id="first-animal">
+        <img src="./CSC340 A2 IMGS/YoguiI1.png" alt="Yogi the dog" class="animalIMG1">
+        <h2>Yogi</h2>
+        <p>German Shepherd</p>
+        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+            </div>
+            <div id="second-animal">
+        <img src="./CSC340 A2 IMGS/MellowI1.png" alt="Mellow the dog"  class="animalIMG1">        
+        <h2>Mellow</h2>
+        <p>Great Pyrenees</p>
+        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+            </div>
+        </div>
+        <div id="bottom-row">
+        <div id="third-animal">
+        <img src="./CSC340 A2 IMGS/MoanaI1.png" alt="Moana the dog"  class="animalIMG1">
+        <h2>Moana</h2>
+        <p>Unknown/Mixed Breed</p>
+        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+        </div>
+        <div id="fourth-animal">
+        <img src="./CSC340 A2 IMGS/ChallaI1.png" alt="Challa the dog" class="animalIMG1">
+        <h2>Challa</h2>
+        <p>Shiranian Shih Tzu Mix</p>
+        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+        </div>
+        </div>
+        <div id="fifth-animal">
+        <img src="./CSC340 A2 IMGS/SimbaI1.png" alt="Simba the cat" class="animalIMG1">
+        <h2>Simba</h2>
+        <p>Orange Cat Mix</p>
+        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+        </div>
+    </div>
+</body>
+</html>

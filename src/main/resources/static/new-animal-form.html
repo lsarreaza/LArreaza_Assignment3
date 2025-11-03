@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Animal Form</title>
+    <link rel="stylesheet" href="newAnimal.css">
+</head>
+<body>
+     <div id="navigationMenu">
+        <button onclick="location.href='index.html'" class="navButton" class="navButton">Home</button>
+        <button onclick="location.href='details.html'" class="navButton">Details</button>
+        <button onclick="location.href='about.html'" class="navButton">About Us</button>
+        <button onclick="location.href='new-animal-form.html'" class="navButton">Add Animal</button>
+    </div>
+    <div id="new-animal-form-container">
+        <h1>Welcome a new Friend to Our Home!</h1>
+    <form action="" id="new-animal-form">
+        <label for="animal-name" class="formLabel">Animal Name:</label>
+        <input type="text" id="animal-name" name="animal-name" class="formInput" required><br><br>
+
+        <label for="animal-breed" class="formLabel">Breed:</label>
+        <input type="text" id="animal-breed" name="animal-breed" class="formInput" required><br><br>
+
+        <label for="animal-age" class="formLabel">Age:</label>
+        <input type="number" id="animal-age" name="animal-age" class="formInput" required><br><br>
+
+        <label for="animal-description" class="formLabel">Description:</label><br>
+        <textarea id="animal-description" name="animal-description" class="formInput" rows="4" cols="50" required></textarea><br><br>
+
+        <label for="animal-image" class="formLabel">Image URL:</label>
+        <input type="url" id="animal-image" name="animal-image" class="formInput" required><br><br>
+
+        <button type="submit" id="addAnimalButton">Add Animal</button>
+    </form>
+    </div>
+</body>
+</html>

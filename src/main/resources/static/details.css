@@ -1,0 +1,66 @@
+.animalIMG2 {
+    height: 500px;
+    width: 500px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 10px lightblue solid;
+}
+#animal-details{
+    margin: 10px;
+        padding: 30px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #e0e0e0;
+        text-align: center;
+        display: flex;
+        width: 700px;
+        flex-direction: column;
+        box-sizing: border-box;
+        align-items: center;
+        margin: 50px auto;
+}
+.animalName{
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+  .navButton{
+        cursor: pointer;
+        border-radius: 5px;
+        width: 140px;
+        height: 50px;
+        font-weight: bold;
+        background-color: antiquewhite;
+        border: 2px solid black;
+        margin-left: 200px;
+        margin-right: 20px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-size: large;
+        
+    }
+    .navButton:hover{
+        background-color: orange;
+    }   
+    #navigationMenu{
+       display: flex;
+       flex-direction: row;
+       justify-content: center;
+       margin-bottom: 20px;
+       border-bottom: 2px solid rgb(0, 0, 0);
+       background-color: beige;
+       padding: 10px;
+       border-radius: 5px;
+    }
+   #details-container{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .infoText {
+        font-weight: normal;
+        font-size:large;
+    }
+    h2, p {
+        margin: 10px;
+    }

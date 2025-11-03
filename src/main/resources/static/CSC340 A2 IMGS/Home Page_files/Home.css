@@ -1,0 +1,74 @@
+#home-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 70px;
+    border: 10px solid black;
+    padding: 20px;
+    text-align: center;
+}
+#company-logo {
+    width: 450px;
+    height: 400px;
+    margin-bottom: 20px;
+    align-self: center;
+    border: 5px solid black; 
+    border-radius: 300px;
+}
+#navigationMenu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    margin: 20px;
+    justify-content: center;
+    justify-content: space-evenly;
+}
+.navButton {
+    background-color: black;
+    color: white;
+    border: 2px solid white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 30px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.navButton:hover {
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+    cursor: pointer;
+}
+#home-photo {
+    width: 600px;
+    height: 500px;
+    margin-top: 20px;
+    border: 2px solid black;
+    border-radius: 5px;
+   
+}
+#welcome-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 20px;
+    /* border: 5px solid black; */
+    padding: 10px;
+}
+#welcome-text {
+    padding: 45px;
+    /* border: 10px solid rgb(211, 23, 23); */
+    margin: 10px;
+}
+#welcome-text h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+#welcome-text p {
+    font-size: 24px;
+}
+    hr {
+        border: 3px solid black;
+        margin: 20px 0;
+    }
