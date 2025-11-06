@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="shared-nav.css">
     <link rel="stylesheet" href="details.css">
+    <script src="petApi.js"></script>
     <title>Details</title>
 </head>
 <body>
+    <div class="bordered-nav">
     <div id="navigationMenu">
         <button onclick="location.href='index.html'" class="navButton" class="navButton">Home</button>
         <button onclick="location.href='details.html'" class="navButton">Details</button>
@@ -14,52 +17,138 @@
         <button onclick="location.href='new-animal-form.html'" class="navButton">Add Animal</button>
     </div>
     <div id="details-container">
-    <div id="animal-details">
-    <h1 class="animalName">Yogi</h1>
-    <img src="CSC340 A2 IMGS/YoguiI2.png" alt="yogiIMG2" class="animalIMG2">
-    <h2>Breed: <span class="infoText">German Shepherd</span></h2>
-    <h2>Age: <span class="infoText">5 years</span></h2>
-    <h2>Description</h2>
-    <p>Yogi is an energetic, loving dog who always enjoys the company of others. He works well with other dogs and is extremely playful. 
-        Yogi is looking for a family that can provide him with lots of exercise and playtime to keep up with his lively spirit.
-    </p>
-     </div>
-<div id="animal-details">
-<h1 class="animalName">Mellow</h1>
-    <img src="CSC340 A2 IMGS/MellowI2.png" alt="mellowIMG2" class="animalIMG2">
-    <h2>Breed: <span class="infoText">Great Pyrenees</span></h2>
-    <h2>Age: <span class="infoText">7 months</span></h2>
-    <h2>Description</h2>
-    <p>Mellow is the newest addition to the family! He is a gentle, calm, patient puppy who loves to cuddle and play. Mellow is looking for a 
-    forever home where he can grow up surrounded by the love and care he deserves.
-    </p>
-</div>
-<div id="animal-details">
-<h1 class="animalName">Moana</h1>
-    <img src="CSC340 A2 IMGS/MoanaI2.png" alt="moanaIMG2" class="animalIMG2">
-    <h2>Breed:</h2> <span class="infoText">Unknown/Mixed Breed</span>
-    <h2>Age:</h2> <span class="infoText">5 years</span>
-    <h2>Description</h2>
-    <p>Moana is the sweetest dog you'll ever meet. She is extremely affectionate and loves to be around people. Moana is looking for a home 
-        where she can be showered with love and attention. She works really well with other dogs and children</p>
-</div>
-<div id="animal-details">
-<h1 class="animalName">Challa</h1>
-    <img src="CSC340 A2 IMGS/ChallaI2.png" alt="challaIMG2" class="animalIMG2">
-    <h2>Breed:</h2> <span class="infoText">Shiranian Shih Tzu Mix</span>
-    <h2>Age:</h2> <span class="infoText">8 years</span>
-    <h2>Description</h2>
-    <p>Challa is our oldest member of the family. He is a sweet and gentle dog who may require some extra patience and care to get accustomed. 
-       He struggles with other dogs but is very loving towards humans. We hope he can find a loving home that understands his needs.</p>
-</div>
-<div id="animal-details">
-<h1 class="animalName">Simba</h1>
-    <img src="CSC340 A2 IMGS/SimbaI2.png" alt="simbaIMG2" class="animalIMG2">
-    <h2>Breed:</h2> <span class="infoText">Shiranian Shih Tzu Mix</span>
-    <h2>Age:</h2> <span class="infoText">8 years</span>
-    <h2>Description</h2>
-    <p>Simba is a playful and curious cat who loves to explore his surroundings. He is looking for a home where he can be the center of attention and receive plenty of love and affection.</p>
-</div>
-</div>
+        <div id="single-pet-view" style="display: none;">
+            <!-- Single pet details view -->
+            <div id="pet-detail-card">
+                <!-- Pet details will be loaded here -->
+            </div>
+            <button onclick="goBackToAllPets()" class="navButton">All Pet Details</button>
+        </div>
+        
+        <div id="all-pets-view">
+            <!-- All pets details view -->
+            <h2>All Pet Details</h2>
+            <div class="filter-controls">
+                <button onclick="loadAllPetsDetails()" class="filterButton">All Pets</button>
+                <button onclick="loadSeniorPets()" class="filterButton">Senior Pets (7+ years)</button>
+                <input type="text" id="species-filter" placeholder="Filter by species...">
+                <button onclick="filterBySpecies()" class="filterButton">Filter Species</button>
+            </div>
+            <div id="all-pets-details">
+                <!-- All pets will be loaded here -->
+                <p>Loading pets...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load content when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            // Check if we have a selected pet from localStorage
+            const selectedPet = localStorage.getItem('selectedPet');
+            if (selectedPet) {
+                const pet = JSON.parse(selectedPet);
+                showSinglePetDetails(pet);
+                localStorage.removeItem('selectedPet'); // Clean up
+            } else {
+                loadAllPetsDetails();
+            }
+        });
+        
+        // Show details for a single pet
+        function showSinglePetDetails(pet) {
+            document.getElementById('all-pets-view').style.display = 'none';
+            document.getElementById('single-pet-view').style.display = 'block';
+            
+            const detailCard = document.getElementById('pet-detail-card');
+            detailCard.innerHTML = `
+                <div class="animal-details">
+                    ${pet.imageUrl ? `<div class="pet-image-container"><img src="${pet.imageUrl}" alt="${pet.name}" class="pet-image-large"></div>` : ''}
+                    <h1 class="animalName">${pet.name}</h1>
+                    <h2>Species: <span class="infoText">${pet.species || 'Unknown'}</span></h2>
+                    <h2>Age: <span class="infoText">${pet.age} year(s)</span></h2>
+                    <h2>Description</h2>
+                    <p>${pet.description || 'No description available'}</p>
+                    <div class="pet-actions">
+                        <button onclick="editPet(${pet.petId})" class="editButton">Edit Pet</button>
+                        <button onclick="deletePetWithConfirmation(${pet.petId})" class="deleteButton">Delete Pet</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Go back to showing all pets
+        function goBackToAllPets() {
+            document.getElementById('single-pet-view').style.display = 'none';
+            document.getElementById('all-pets-view').style.display = 'block';
+            loadAllPetsDetails();
+        }
+        
+        // Load all pets details
+        async function loadAllPetsDetails() {
+            try {
+                const pets = await getAllPets();
+                displayAllPetsDetails(pets);
+            } catch (error) {
+                document.getElementById('all-pets-details').innerHTML = 
+                    '<p>Error loading pets: ' + error.message + '</p>';
+            }
+        }
+        
+        // Load senior pets
+        async function loadSeniorPets() {
+            try {
+                const pets = await getSeniorPets(7);
+                displayAllPetsDetails(pets);
+            } catch (error) {
+                document.getElementById('all-pets-details').innerHTML = 
+                    '<p>Error loading senior pets: ' + error.message + '</p>';
+            }
+        }
+        
+        // Filter by species
+        async function filterBySpecies() {
+            const species = document.getElementById('species-filter').value.trim();
+            if (!species) {
+                loadAllPetsDetails();
+                return;
+            }
+            
+            try {
+                const pets = await getPetsBySpecies(species);
+                displayAllPetsDetails(pets);
+            } catch (error) {
+                document.getElementById('all-pets-details').innerHTML = 
+                    '<p>Error filtering pets: ' + error.message + '</p>';
+            }
+        }
+        
+        // Display all pets details
+        function displayAllPetsDetails(pets) {
+            const container = document.getElementById('all-pets-details');
+            
+            if (!pets || pets.length === 0) {
+                container.innerHTML = '<p>No pets found.</p>';
+                return;
+            }
+            
+            container.innerHTML = pets.map(pet => `
+                <div class="animal-details">
+                    ${pet.imageUrl ? `<div class="pet-image-container"><img src="${pet.imageUrl}" alt="${pet.name}" class="pet-image-small"></div>` : ''}
+                    <h1 class="animalName">${pet.name}</h1>
+                    <h2>Species: <span class="infoText">${pet.species || 'Unknown'}</span></h2>
+                    <h2>Age: <span class="infoText">${pet.age} year(s)</span></h2>
+                    <h2>Description</h2>
+                    <p>${pet.description || 'No description available'}</p>
+                    <div class="pet-actions">
+                        <button onclick='showSinglePetDetails(${JSON.stringify(pet)})' class="viewButton">View</button>
+                        <button onclick="editPet(${pet.petId})" class="editButton">Edit</button>
+                        <button onclick="deletePetWithConfirmation(${pet.petId})" class="deleteButton">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+    </div>
 </body>
 </html>

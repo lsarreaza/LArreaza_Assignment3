@@ -20,34 +20,6 @@
     background-repeat: no-repeat;   
     background-position: center;    
 }
-  .navButton{
-        cursor: pointer;
-        border-radius: 5px;
-        width: 140px;
-        height: 50px;
-        font-weight: bold;
-        background-color: antiquewhite;
-        border: 2px solid black;
-        margin-left: 200px;
-        margin-right: 20px;
-        margin-top: 10px;
-        margin-bottom: 10px;
-        font-size: large;
-        
-    }
-    .navButton:hover{
-        background-color: orange;
-    }   
-    #navigationMenu{
-       display: flex;
-       flex-direction: row;
-       justify-content: center;
-       margin-bottom: 20px;
-       border-bottom: 2px solid rgb(0, 0, 0);
-       background-color: beige;
-       padding: 10px;
-       border-radius: 5px;
-    }
     #addAnimalButton{
         cursor: pointer;
         border-radius: 5px;
@@ -79,9 +51,3 @@
         font-family: Georgia, 'Times New Roman', Times, serif;
         font-style: italic;
     }
-    /* body {
-    background-image: url('CSC340\ A2\ IMGS/fallBackground.jpg');
-    background-size: cover;         
-    background-repeat: no-repeat;   
-    background-position: center;    
-} */

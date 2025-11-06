@@ -22,6 +22,7 @@ public class Pets {
  
   @Column(nullable = false)
   private double age;
+  private String imageUrl;
   //default constructor
   public Pets() {
   }
@@ -39,6 +40,15 @@ public class Pets {
     this.description = description;
     this.age = age;
     this.species = species;
+  }
+
+  // Optional constructor that includes an image URL
+  public Pets(String name, String description, double age, String species, String imageUrl) {
+    this.name = name;
+    this.description = description;
+    this.age = age;
+    this.species = species;
+    this.imageUrl = imageUrl;
   }
 
   public Long getPetId() {
@@ -78,5 +88,13 @@ public class Pets {
   }
   public void setSpecies(String species) {
     this.species = species;
+  }
+
+  public String getImageUrl() {
+    return imageUrl;
+  }
+
+  public void setImageUrl(String imageUrl) {
+    this.imageUrl = imageUrl;
   }
 }
