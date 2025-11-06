@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Animal Form</title>
+    <link rel="stylesheet" href="shared-nav.css">
     <link rel="stylesheet" href="newAnimal.css">
+    <script src="petApi.js"></script>
 </head>
 <body>
+     <div class="bordered-nav">
      <div id="navigationMenu">
         <button onclick="location.href='index.html'" class="navButton" class="navButton">Home</button>
         <button onclick="location.href='details.html'" class="navButton">Details</button>
@@ -14,25 +17,97 @@
         <button onclick="location.href='new-animal-form.html'" class="navButton">Add Animal</button>
     </div>
     <div id="new-animal-form-container">
-        <h1>Welcome a new Friend to Our Home!</h1>
-    <form action="" id="new-animal-form">
+        <h1 id="form-title">Welcome a new Friend to Our Home!</h1>
+    <form onsubmit="handleFormSubmit(event)" id="new-animal-form">
+        <input type="hidden" id="pet-id" name="pet-id">
+        
         <label for="animal-name" class="formLabel">Animal Name:</label>
         <input type="text" id="animal-name" name="animal-name" class="formInput" required><br><br>
 
-        <label for="animal-breed" class="formLabel">Breed:</label>
-        <input type="text" id="animal-breed" name="animal-breed" class="formInput" required><br><br>
+        <label for="animal-species" class="formLabel">Species:</label>
+        <input type="text" id="animal-species" name="animal-species" class="formInput" required><br><br>
 
         <label for="animal-age" class="formLabel">Age:</label>
-        <input type="number" id="animal-age" name="animal-age" class="formInput" required><br><br>
+        <input type="number" id="animal-age" name="animal-age" class="formInput" step="0.1" min="0" required><br><br>
 
         <label for="animal-description" class="formLabel">Description:</label><br>
         <textarea id="animal-description" name="animal-description" class="formInput" rows="4" cols="50" required></textarea><br><br>
 
-        <label for="animal-image" class="formLabel">Image URL:</label>
-        <input type="url" id="animal-image" name="animal-image" class="formInput" required><br><br>
+    <label for="animal-image" class="formLabel">Image URL (optional):</label>
+    <input type="text" id="animal-image" name="animal-image" class="formInput" placeholder="https://example.com/image.png"><br><br>
 
         <button type="submit" id="addAnimalButton">Add Animal</button>
     </form>
+    </div>
+    
+    <script>
+        let isEditMode = false;
+        let editingPetId = null;
+        
+        // Check if we're in edit mode when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const editMode = urlParams.get('edit');
+            
+            if (editMode === 'true') {
+                const editPetData = localStorage.getItem('editPet');
+                if (editPetData) {
+                    const pet = JSON.parse(editPetData);
+                    loadPetForEditing(pet);
+                    localStorage.removeItem('editPet'); // Clean up
+                }
+            }
+        });
+        
+        // Load pet data for editing
+        function loadPetForEditing(pet) {
+            isEditMode = true;
+            editingPetId = pet.petId;
+            
+            document.getElementById('form-title').textContent = 'Edit Pet Information';
+            document.getElementById('addAnimalButton').textContent = 'Update Animal';
+            
+            document.getElementById('pet-id').value = pet.petId;
+            document.getElementById('animal-name').value = pet.name;
+            document.getElementById('animal-species').value = pet.species || '';
+            document.getElementById('animal-age').value = pet.age;
+            document.getElementById('animal-description').value = pet.description || '';
+            document.getElementById('animal-image').value = pet.imageUrl || '';
+        }
+        
+        // Handle form submission
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('animal-name').value,
+                species: document.getElementById('animal-species').value,
+                age: parseFloat(document.getElementById('animal-age').value),
+                description: document.getElementById('animal-description').value,
+                imageUrl: document.getElementById('animal-image').value || null
+            };
+            
+            try {
+                if (isEditMode && editingPetId) {
+                    // Update existing pet
+                    formData.petId = editingPetId;
+                    await updatePet(editingPetId, formData);
+                    alert('Pet updated successfully!');
+                } else {
+                    // Create new pet
+                    await createPet(formData);
+                    alert('Pet added successfully!');
+                }
+                
+                // Redirect to home page
+                window.location.href = 'index.html';
+                
+            } catch (error) {
+                alert('Error saving pet: ' + error.message);
+                console.error('Error:', error);
+            }
+        }
+    </script>
     </div>
 </body>
 </html>

@@ -1,0 +1,35 @@
+/* Shared navigation styles */
+.navButton {
+    cursor: pointer;
+    border-radius: 5px;
+    width: 140px;
+    height: 50px;
+    font-weight: bold;
+    background-color: antiquewhite;
+    border: 2px solid black;
+    margin-left: 200px;
+    margin-right: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: large;
+}
+
+.navButton:hover {
+    background-color: orange;
+}   
+
+#navigationMenu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 20px;
+    margin-right: 200px;
+}
+
+.bordered-nav #navigationMenu {
+    border-bottom: 2px solid rgb(0, 0, 0);
+    background-color: beige;
+    padding: 10px;
+    border-radius: 5px;
+    margin-right: 0; 
+}

@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="shared-nav.css">
     <link rel="stylesheet" href="index.css">
+    <script src="petApi.js"></script>
     <title>Sweet Home</title>
 </head>
 <body>
@@ -17,45 +19,41 @@
     </div>
     <div id="animal-list">
         <div id ="search-bar-container">
-        <form action="">
+        <form onsubmit="handleSearch(event)">
             <input type="text" id="search-bar" placeholder="Search for an animal..." class="searchBar" >
             <button type="submit" class="searchButton">Search</button>
         </form>
         </div>
-        <div id="top-row">
-            <div id="first-animal">
-        <img src="./CSC340 A2 IMGS/YoguiI1.png" alt="Yogi the dog" class="animalIMG1">
-        <h2>Yogi</h2>
-        <p>German Shepherd</p>
-        <button onclick="location.href='details.html'" class="detailButton">Details</button>
-            </div>
-            <div id="second-animal">
-        <img src="./CSC340 A2 IMGS/MellowI1.png" alt="Mellow the dog"  class="animalIMG1">        
-        <h2>Mellow</h2>
-        <p>Great Pyrenees</p>
-        <button onclick="location.href='details.html'" class="detailButton">Details</button>
-            </div>
-        </div>
-        <div id="bottom-row">
-        <div id="third-animal">
-        <img src="./CSC340 A2 IMGS/MoanaI1.png" alt="Moana the dog"  class="animalIMG1">
-        <h2>Moana</h2>
-        <p>Unknown/Mixed Breed</p>
-        <button onclick="location.href='details.html'" class="detailButton">Details</button>
-        </div>
-        <div id="fourth-animal">
-        <img src="./CSC340 A2 IMGS/ChallaI1.png" alt="Challa the dog" class="animalIMG1">
-        <h2>Challa</h2>
-        <p>Shiranian Shih Tzu Mix</p>
-        <button onclick="location.href='details.html'" class="detailButton">Details</button>
-        </div>
-        </div>
-        <div id="fifth-animal">
-        <img src="./CSC340 A2 IMGS/SimbaI1.png" alt="Simba the cat" class="animalIMG1">
-        <h2>Simba</h2>
-        <p>Orange Cat Mix</p>
-        <button onclick="location.href='details.html'" class="detailButton">Details</button>
+        <div id="animal-list-container">
+            <!-- Animals loaded here dynamically from the API -->
+            <p>Loading pets...</p>
         </div>
     </div>
+    
+    <script>
+        // Load all pets when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            loadAllPets();
+        });
+        
+        // Handle search form submission
+        async function handleSearch(event) {
+            event.preventDefault();
+            const searchTerm = document.getElementById('search-bar').value.trim();
+            
+            if (searchTerm) {
+                try {
+                    const pets = await getPetsByName(searchTerm);
+                    displayPets(pets, 'animal-list-container');
+                } catch (error) {
+                    document.getElementById('animal-list-container').innerHTML = 
+                        '<p>Error searching pets: ' + error.message + '</p>';
+                }
+            } else {
+                // If search is empty, load all pets
+                loadAllPets();
+            }
+        }
+    </script>
 </body>
 </html>
